@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Mahesh Magrati — Junior Frontend Developer crafting responsive, user-centric interfaces. Based in Kathmandu, Nepal." />
+  <meta name="theme-color" content="#050506" />
+  <title>Mahesh Magrati — Frontend Developer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+
+
+  <link rel="stylesheet" href="style.css">
+
+
+
+
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Cursor -->
+  <div id="cur"></div>
+  <div id="cur-ring"></div>
+  <!-- Progress -->
+  <div id="prog"></div>
+  <!-- Toast success -->
+  <div class="toast toast-success" id="toastOk">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+    Message sent! I'll get back to you soon.
+  </div>
+  <!-- Toast error -->
+  <div class="toast toast-error" id="toastErr">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12" y2="16" />
+    </svg>
+    Something went wrong. Please try again.
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+  <nav id="nav">
+    <a href="#hero" class="logo">
+      <div class="logo-mark">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M2 9 L9 2 L16 9 L9 16 Z" stroke="var(--purple)" stroke-width="1.5" fill="none"
+            stroke-linejoin="round" />
+          <path d="M6 9 L9 6 L12 9 L9 12 Z" fill="var(--purple)" opacity=".7" />
+        </svg>
+      </div>
+      <div>
+        <span>Mahesh Magrati</span>
+        <span class="logo-sub">Frontend Developer</span>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about" class="nl">About</a></li>
+      <li><a href="#skills" class="nl">Skills</a></li>
+      <li><a href="#experience" class="nl">Experience</a></li>
+      <li><a href="#projects" class="nl">Projects</a></li>
+      <li><a href="#contact" class="nl">Contact</a></li>
+    </ul>
+
+    <div class="nav-r">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">
+        <svg id="themeIco" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5" />
+          <path
+            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+        </svg>
+      </button>
+      <a href="#contact" class="cta-nav">Hire Me</a>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Drawer -->
+  <div class="drawer" id="drawer">
+    <ul class="drawer-links">
+      <li><a href="#about" class="dl">About</a></li>
+      <li><a href="#skills" class="dl">Skills</a></li>
+      <li><a href="#experience" class="dl">Experience</a></li>
+      <li><a href="#projects" class="dl">Projects</a></li>
+      <li><a href="#contact" class="dl">Contact</a></li>
+    </ul>
+    <div class="drawer-cta-wrap">
+      <a href="#contact" class="dl">✦ Hire Me</a>
+      <a href="/cdn-cgi/l/email-protection#2548444d40564d4844425744514c15151414654248444c490b464a48" class="dl">Send
+        Email</a>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+  <section id="hero">
+    <div class="hero-spotlight" data-px="0.04" aria-hidden="true"></div>
+    <div class="hero-spotlight-2" data-px="0.06" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="h-line" aria-hidden="true"></div>
+    <div class="h-line" aria-hidden="true"></div>
+    <div class="h-line" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Available for hire</span>
+        <div class="eyebrow-dot"></div>
+      </div>
+
+      <h1 class="hero-h">
+        <span class="block">Crafting</span>
+        <span class="block gold">Interfaces</span>
+        <span class="block stroke">That Matter</span>
+      </h1>
+
+      <p class="hero-p">
+        Hi, I'm <strong>Mahesh Magrati</strong> — a Junior Frontend Developer based in
+        <strong>Kathmandu, Nepal</strong>. I build responsive, user-centric digital experiences
+        with HTML, CSS, JavaScript & modern frameworks.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-gold">
+          <span>View My Work</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-n">7<em>+</em></div>
+          <div class="stat-l">Projects<br />Shipped</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">25<em>%</em></div>
+          <div class="stat-l">Perf.<br />Improved</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">4<em>yr</em></div>
+          <div class="stat-l">Degree<br />Program</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-label">Scroll</span>
+      <div class="scroll-cue-track"></div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     MARQUEE
+═══════════════════════════════════════ -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">HTML5 <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">CSS3 <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">JavaScript <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Bootstrap <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">React <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Vue.js <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Responsive Design <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Git <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">UI / UX <span class="marquee-sep">✦</span></span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item">HTML5 <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">CSS3 <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">JavaScript <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Bootstrap <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">React <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Vue.js <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Responsive Design <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Git <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">UI / UX <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+  <section id="about" class="sec sec-alt">
+    <div class="about-wrap">
+      <div class="about-visual rv">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        <div class="avatar-frame">
+          <div class="avatar-canvas">
+            <div class="avatar-bg" aria-hidden="true"></div>
+            <div class="avatar-grid" aria-hidden="true"></div>
+            <div class="avatar-letters">MM</div>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="fc-n">7+</div>
+          <div class="fc-l">Projects<br />Completed</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <div class="sec-eyebrow rv">
+          <span class="sec-eyebrow-num">01</span>
+          <div class="sec-eyebrow-line"></div>
+          <span class="sec-eyebrow-tag">About Me</span>
+        </div>
+        <h2 class="sec-title rv">Passionate<br /><em>Developer.</em></h2>
+
+        <p class="about-p rv d1">
+          I'm a <strong>detail-oriented Frontend Developer</strong> with a passion for crafting
+          responsive, user-centric interfaces. I bring creativity and precision to every project,
+          transforming design concepts into seamless digital experiences that elevate brand identity.
+        </p>
+        <p class="about-p rv d2">
+          Currently completing my <strong>Bachelor of Information Technology</strong> at Lincoln University
+          (2021–2025), I gained hands-on experience during my internship at Web Tuned Studio in Lalitpure —
+          delivering real, performant client websites.
+        </p>
+
+        <div class="about-meta rv d3">
+          <div class="meta-item">
+            <div class="meta-k">Location</div>
+            <div class="meta-v">Tripureshwor, Kathmandu 🇳🇵</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-k">Email</div>
+            <div class="meta-v"><a href="mailto:maheshmagrati0011@gmail.com"
+                class="__cf_email__">maheshmagrati0011@gmail.com</a></div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-k">GitHub</div>
+            <div class="meta-v">github.com/Maheshmagrati</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-k">Status</div>
+            <div class="meta-v gold">Open to opportunities ✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     SKILLS
+═══════════════════════════════════════ -->
+  <section id="skills" class="sec">
+    <div class="sec-eyebrow rv">
+      <span class="sec-eyebrow-num">02</span>
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-tag">Technical Skills</span>
+    </div>
+    <h2 class="sec-title rv">Tech<br /><em>Stack.</em></h2>
+    <p class="sec-sub rv">Technologies I use to build modern, performant and accessible web experiences.</p>
+
+    <div class="skills-grid">
+      <div class="sk-card rv">
+        <div class="sk-icon">🌐</div>
+        <div class="sk-name">HTML5</div>
+        <div class="sk-desc">Semantic markup, accessibility best practices, SEO-optimised structure.</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar-bg">
+            <div class="sk-bar-fill" style="--w:95%"></div>
+          </div>
+          <span class="sk-pct">95% proficiency</span>
+        </div>
+      </div>
+      <div class="sk-card rv d1">
+        <div class="sk-icon">🎨</div>
+        <div class="sk-name">CSS3</div>
+        <div class="sk-desc">Flexbox, Grid, custom animations, media queries, CSS custom properties.</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar-bg">
+            <div class="sk-bar-fill" style="--w:90%"></div>
+          </div>
+          <span class="sk-pct">90% proficiency</span>
+        </div>
+      </div>
+      <div class="sk-card rv d2">
+        <div class="sk-icon">⚡</div>
+        <div class="sk-name">JavaScript</div>
+        <div class="sk-desc">ES2024, DOM, async/await, event architecture, performance patterns.</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar-bg">
+            <div class="sk-bar-fill" style="--w:80%"></div>
+          </div>
+          <span class="sk-pct">80% proficiency</span>
+        </div>
+      </div>
+      <div class="sk-card rv d3">
+        <div class="sk-icon">🅱️</div>
+        <div class="sk-name">Bootstrap</div>
+        <div class="sk-desc">Rapid prototyping, responsive grids, component customisation at scale.</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar-bg">
+            <div class="sk-bar-fill" style="--w:88%"></div>
+          </div>
+          <span class="sk-pct">88% proficiency</span>
+        </div>
+      </div>
+      <div class="sk-card rv d1">
+        <div class="sk-icon">⚛️</div>
+        <div class="sk-name">React</div>
+        <div class="sk-desc">Component architecture, hooks, state management, performance optimisation.</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar-bg">
+            <div class="sk-bar-fill" style="--w:65%"></div>
+          </div>
+          <span class="sk-pct">65% proficiency</span>
+        </div>
+      </div>
+      <div class="sk-card rv d2">
+        <div class="sk-icon">💚</div>
+        <div class="sk-name">Vue.js</div>
+        <div class="sk-desc">Reactive UIs, Vue Router, Composition API, framework integration.</div>
+        <div class="sk-bar-wrap">
+          <div class="sk-bar-bg">
+            <div class="sk-bar-fill" style="--w:60%"></div>
+          </div>
+          <span class="sk-pct">60% proficiency</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     EXPERIENCE
+═══════════════════════════════════════ -->
+  <section id="experience" class="sec sec-alt">
+    <div class="sec-eyebrow rv">
+      <span class="sec-eyebrow-num">03</span>
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-tag">Work History</span>
+    </div>
+    <h2 class="sec-title rv">Work<br /><em>Experience.</em></h2>
+    <p class="sec-sub rv">Real-world experience building production websites for real clients.</p>
+
+    <div class="timeline rv d1">
+      <div class="tl-item">
+        <div class="tl-dot">
+          <div class="tl-dot-inner"></div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-period">Jun 2025 — Sep 2025</div>
+          <div class="tl-role">Frontend Intern</div>
+          <div class="tl-company">at <strong>Web Tuned Studio</strong> · Bakhundole, Lalitpure</div>
+          <ul class="tl-ul">
+            <li>Developed and styled dynamic, visually appealing web pages using HTML, CSS & Bootstrap, ensuring
+              responsiveness and adherence to modern design standards.</li>
+            <li>Built responsive layouts with CSS media queries for a consistent user experience across mobile, tablet,
+              and desktop devices.</li>
+            <li>Researched and integrated emerging frameworks (React & Vue) into projects, improving load times by 25%
+              and aligning with current industry standards.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     PROJECTS
+═══════════════════════════════════════ -->
+  <section id="projects" class="sec">
+    <div class="sec-eyebrow rv">
+      <span class="sec-eyebrow-num">04</span>
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-tag">Work Showcase</span>
+    </div>
+    <h2 class="sec-title rv">Selected<br /><em>Projects.</em></h2>
+    <p class="sec-sub rv">Client websites built with precision and care during my internship and beyond.</p>
+
+    <div class="proj-grid">
+      <article class="proj-card rv">
+        <div class="proj-thumb">
+          <div class="proj-letters">RS</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Construction</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 001</div>
+          <div class="proj-name">Rock Solid Construction</div>
+          <div class="proj-desc">Full business website featuring project galleries, service pages, and lead-capture
+            forms for a construction firm.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span
+              class="proj-tag">Bootstrap</span><span class="proj-tag">JS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card rv d1">
+        <div class="proj-thumb">
+          <div class="proj-letters">SL</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Landscaping</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 002</div>
+          <div class="proj-name">Sydney Lawn & Garden Blitz</div>
+          <div class="proj-desc">Responsive landscaping business site with service booking flow, gallery and
+            testimonials.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">Bootstrap</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card rv d2">
+        <div class="proj-thumb">
+          <div class="proj-letters">LC</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Construction</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 003</div>
+          <div class="proj-name">Lanark Construction</div>
+          <div class="proj-desc">Corporate site showcasing portfolio, team profiles and comprehensive service
+            capabilities.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card rv d1">
+        <div class="proj-thumb">
+          <div class="proj-letters">SB</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Bridal</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 004</div>
+          <div class="proj-name">Sadaf Bridal</div>
+          <div class="proj-desc">Elegant bridal wear showcase with lookbook, appointment booking, and curated gallery
+            pages.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">Bootstrap</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card rv d2">
+        <div class="proj-thumb">
+          <div class="proj-letters">MR</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Construction</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 005</div>
+          <div class="proj-name">M&R Construction</div>
+          <div class="proj-desc">Modern construction site with animated hero, services grid and project timeline.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card rv d3">
+        <div class="proj-thumb">
+          <div class="proj-letters">TN</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Engineering</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 006</div>
+          <div class="proj-name">TNA Engineering</div>
+          <div class="proj-desc">Technical engineering firm site with detailed service pages and client enquiry system.
+          </div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">Bootstrap</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj-card rv">
+        <div class="proj-thumb">
+          <div class="proj-letters">BC</div>
+          <div class="proj-thumb-overlay"><span class="proj-type-badge">Carpentry</span></div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-num">// 007</div>
+          <div class="proj-name">Bayside Custom Carpentry</div>
+          <div class="proj-desc">Artisan carpentry showcase with custom portfolio layout and client testimonials.</div>
+          <div class="proj-tags">
+            <span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     EDUCATION
+═══════════════════════════════════════ -->
+  <section id="education" class="sec sec-alt">
+    <div class="sec-eyebrow rv">
+      <span class="sec-eyebrow-num">05</span>
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-tag">Education</span>
+    </div>
+    <h2 class="sec-title rv">Academic<br /><em>Journey.</em></h2>
+
+    <div class="edu-card rv d1">
+      <div class="edu-year">2021 — 2025</div>
+      <div class="edu-degree">Bachelor of Information Technology</div>
+      <div class="edu-uni">Lincoln University</div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+  <section id="contact" class="sec">
+    <div class="sec-eyebrow rv">
+      <span class="sec-eyebrow-num">06</span>
+      <div class="sec-eyebrow-line"></div>
+      <span class="sec-eyebrow-tag">Get In Touch</span>
+    </div>
+    <h2 class="sec-title rv">Let's Build<br /><em>Together.</em></h2>
+
+    <div class="contact-wrap">
+      <form id="cForm" class="rv d1" novalidate>
+        <div class="form-row-2 form-row">
+          <div>
+            <label class="f-label" for="fn">Your Name</label>
+            <input class="f-input" type="text" id="fn" placeholder="John Doe" required autocomplete="name" />
+          </div>
+          <div>
+            <label class="f-label" for="fe">Email Address</label>
+            <input class="f-input" type="email" id="fe" placeholder="you@example.com" required autocomplete="email" />
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="f-label" for="fs">Subject</label>
+          <input class="f-input" type="text" id="fs" placeholder="Project inquiry..." required />
+        </div>
+        <div class="form-row">
+          <label class="f-label" for="fm">Message</label>
+          <textarea class="f-input" id="fm" placeholder="Tell me about your project..." required></textarea>
+        </div>
+        <button type="submit" class="f-submit" id="fSubmit">
+          <span class="btn-txt" style="display:flex;align-items:center;gap:10px">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+        </button>
+      </form>
+
+      <div class="c-cards rv d3">
+        <a class="c-card" href="/cdn-cgi/l/email-protection#ee838f868b9d86838f899c8f9a87dededfdfae89838f8782c08d8183">
+          <div class="c-icon">📧</div>
+          <div>
+            <div class="c-k">Email</div>
+            <div class="c-v"><span class="__cf_email__"
+                data-cfemail="4528242d20362d2824223724312c75757474052228242c296b262a28">maheshmagrati0011@gmail.com</span>
+            </div>
+          </div>
+        </a>
+        <a class="c-card" href="tel:+9779847389093">
+          <div class="c-icon">📱</div>
+          <div>
+            <div class="c-k">Phone</div>
+            <div class="c-v">+977 9847389093</div>
+          </div>
+        </a>
+        <a class="c-card" href="https://github.com/Maheshmagrati" target="_blank" rel="noopener noreferrer">
+          <div class="c-icon">🐙</div>
+          <div>
+            <div class="c-k">GitHub</div>
+            <div class="c-v">github.com/Maheshmagrati</div>
+          </div>
+        </a>
+        <div class="c-card">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-k">Location</div>
+            <div class="c-v">Tripureshwor, Kathmandu 🇳🇵</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+  <footer>
+    <a href="#hero" class="f-logo">Mahesh Magrati</a>
+    <p class="f-copy">Crafted with care · <span id="yr"></span></p>
+  </footer>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+  <script src="custom.js"></script>
+
+
+</body>
+
+</html>
